@@ -6,6 +6,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e07a1f">
+<meta name="apple-mobile-web-app-title" content="筆記対策">
 <meta property="og:type" content="website">
 <meta property="og:title" content="就活の筆記試験対策　毎日30分の短期集中コース（無料教材）">
 <meta property="og:description" content="SPI・玉手箱・CAB・GAB・TG-WEBの筆記対策を、毎日30分から。動画・スライド・問題集PDFが無料。">
@@ -31,6 +34,8 @@ h3{font-size:17px;margin:1.4em 0 .4em;padding-left:.6em;border-left:5px solid va
 .step{display:flex;gap:12px;margin:.9em 0}
 .step .n{flex:none;width:2em;height:2em;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:700;line-height:2em}
 .step b{display:block}
+.howto{max-width:640px;margin:.6em auto 0;padding-left:1.2em;font-size:15px;color:var(--sub)}
+.howto li{margin:.4em 0}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:.5em 0}
 a.big{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
 a.big.alt{background:var(--green)}
@@ -101,6 +106,17 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:10px 20px 40px}
 <p>使ってみて気づいたことや、お役に立てたことを、一言お寄せいただければ、今後の参考になります。お名前は不要で、任意です。</p>
 <div class="btnrow" style="justify-content:center"><a class="big" data-go="form:open" href="#" target="_blank" rel="noopener">ひと言を送る</a></div>
 </section>
+
+<section class="say" id="addhome">
+<h2>ホーム画面に追加</h2>
+<p>このページを、スマホのホーム画面やパソコンに追加しておくと、毎日すぐに開けます。</p>
+<div class="btnrow" style="justify-content:center"><a class="big alt" id="inst" href="#" style="display:none" data-go="install:click">アプリとして追加する</a></div>
+<ul class="howto">
+<li><b>iPhone・iPad</b>：Safariで開き、画面下の共有ボタン（四角に上向き矢印）を押して、「ホーム画面に追加」を選びます。</li>
+<li><b>Android</b>：Chromeの右上のメニュー（点が3つ）から、「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
+<li><b>パソコン</b>：ChromeやEdgeで、アドレス欄の右端にある「インストール」のアイコンを押します。</li>
+</ul>
+</section>
 </div>
 <footer>就活の木　／　ご訪問ありがとうございます</footer>
 
@@ -108,6 +124,12 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:10px 20px 40px}
 <!--
 <script data-goatcounter="https://hikki-drill.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
+<script>
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+var dp=null;
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); dp=e; var b=document.getElementById("inst"); if(b) b.style.display="inline-block"; });
+document.getElementById("inst").addEventListener("click",function(e){ e.preventDefault(); if(dp){ dp.prompt(); dp=null; this.style.display="none"; } });
+</script>
 <script>
 document.addEventListener("click",function(e){
   var a=e.target.closest("[data-go]"); if(!a) return;
