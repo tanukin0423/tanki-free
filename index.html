@@ -46,6 +46,8 @@ ul.units li{display:flex;justify-content:space-between;align-items:center;gap:10
 a.b{padding:6px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#fff;white-space:nowrap}
 a.b.v{background:var(--accent)} a.b.s{background:var(--green)}
 .note{color:var(--sub);font-size:15px}
+.first{margin:0 0 26px;padding:16px 18px;background:#fff6ec;border:2px solid var(--accent);border-radius:14px}
+.first h2{margin:0 0 .3em;font-size:1.1em}
 .say{text-align:center}
 footer{text-align:center;color:var(--sub);font-size:14px;padding:10px 20px 40px}
 @media(max-width:520px){ul.units li{flex-direction:column;align-items:flex-start}.enter{grid-template-columns:1fr}}
@@ -62,11 +64,17 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:10px 20px 40px}
 <a href="#counselor" data-go="enter:counselor">カウンセラー・職員の方へ<small>学生に届けるために</small></a>
 </div>
 
+<div class="first">
+<h2>カウンセラー・職員の方は、まずこちら</h2>
+<p class="note" style="margin:.2em 0 .5em">この案内ページの解説です。始めるのが苦手な学生に、どう届けるかを紹介しています。</p>
+<div class="btnrow"><a class="big" data-go="video:counselor" href="https://youtu.be/NSVqvU_7L_8" target="_blank" rel="noopener">動画を見る</a><a class="big alt" data-go="slide:counselor" href="slides_counselor.pdf" target="_blank" rel="noopener">スライド（PDF）を見る</a></div>
+</div>
+
 <section id="student">
 <h2>学生の方へ</h2>
 <p>筆記試験の対策は、「何から始めればいいか分からない」ところで止まりがちです。このコースは、<b>毎日30分</b>、順番にやるだけで進められるように作りました。</p>
 <div class="step"><span class="n">1</span><div><b>使い方の動画を見る</b>まず、コースの進め方を知ります。
-<div class="btnrow"><a class="b v" data-go="video:guide" href="https://drive.google.com/file/d/16EiWrY64KQ12BsD3xS8xycHhyq9dBMpt/view?usp=drivesdk" target="_blank" rel="noopener">使い方の動画</a><a class="b s" data-go="slide:guide" href="https://drive.google.com/file/d/1EyIHgjB8Wug1iE5re_rV1_5gWmGDMLQD/view?usp=drivesdk" target="_blank" rel="noopener">使い方のスライド</a></div></div></div>
+<div class="btnrow"><a class="b v" data-go="video:guide" href="https://youtu.be/YUOHWy_K1rI" target="_blank" rel="noopener">使い方の動画</a><a class="b s" data-go="slide:guide" href="slides_tsukaikata.pdf" target="_blank" rel="noopener">使い方のスライド</a></div></div></div>
 <div class="step"><span class="n">2</span><div><b>問題集PDFをダウンロードする</b>1週目・2週目の問題集と、日割り表（毎日の進め方）です。
 <div class="btnrow"><a class="big" data-go="pdf:1w" href="https://drive.google.com/file/d/1eoAkx-M2WVaxoBYoR7UhyWoy8HrD8gns/view?usp=drive_link" target="_blank" rel="noopener">1週目の問題集</a><a class="big" data-go="pdf:2w" href="https://drive.google.com/file/d/1MGgk0p-qaBjPZ0HhXSg4HRo6PgQFfUCT/view?usp=drive_link" target="_blank" rel="noopener">2週目の問題集</a><a class="big alt" data-go="pdf:taiou" href="https://drive.google.com/file/d/1IxbFc6uSK8JjB4lBRczKj5-rFfJT98P6/view?usp=drive_link" target="_blank" rel="noopener">日割り表</a></div></div></div>
 <div class="step"><span class="n">3</span><div><b>毎日30分、解いてみる</b>分からない単元は、下の動画とスライドで確認できます。</div></div>
@@ -96,7 +104,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:10px 20px 40px}
 
 <section id="counselor">
 <h2>カウンセラー・職員の方へ</h2>
-<p>各大学では、筆記対策講座などで学生の支援に努力されていることと思います。それでも、始めるのが苦手な学生には、なかなか届かないことがあります。</p>
+<p>それぞれのカウンセリングの現場では、筆記対策講座などで学生の支援に努力されていることと思います。それでも、始めるのが苦手な学生には、なかなか届かないことがあります。</p>
 <p>この教材は、そうした学生が<b>毎日30分から</b>始められるように作りました。動画・スライド・問題集PDFは、ご自由に学生へご案内ください。</p>
 <div class="btnrow"><a class="big alt" data-go="pdf:1w" href="https://drive.google.com/file/d/1eoAkx-M2WVaxoBYoR7UhyWoy8HrD8gns/view?usp=drive_link" target="_blank" rel="noopener">1週目の問題集</a><a class="big alt" data-go="pdf:2w" href="https://drive.google.com/file/d/1MGgk0p-qaBjPZ0HhXSg4HRo6PgQFfUCT/view?usp=drive_link" target="_blank" rel="noopener">2週目の問題集</a><a class="big alt" data-go="pdf:taiou" href="https://drive.google.com/file/d/1IxbFc6uSK8JjB4lBRczKj5-rFfJT98P6/view?usp=drive_link" target="_blank" rel="noopener">日割り表</a><a class="big alt" href="#units" data-go="jump:units">動画・スライド一覧へ</a></div>
 </section>
